@@ -3,15 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Setting;
+use App\Models\ActivityLog;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\SettingRequest;
+use Illuminate\Support\Facades\Storage;
 
 class SettingController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $setting = Setting::first();
@@ -23,65 +21,97 @@ class SettingController extends Controller
         return view('admin.settings.create');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         return view('admin.settings.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(SettingRequest $request)
+    public function store(Request $request)
     {
-        Setting::create($request->validated());
+        $request->validate([
+            'nama_rental' => 'required|string|max:255',
+            'alamat' => 'required|string|max:255',
+            'phone' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'logo' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'footer_description' => 'required|string',
+            'tentang_perusahaan' => 'required|string',
+            'sejarah_perusahaan' => 'required|string',
+            'facebook' => 'nullable|string|max:255',
+            'twitter' => 'nullable|string|max:255',
+            'instagram' => 'nullable|string|max:255',
+            'linkedin' => 'nullable|string|max:255',
+        ]);
+
+        $data = $request->except('logo');
+
+        if ($request->hasFile('logo')) {
+            $data['logo'] = $request->file('logo')->store('assets/logo', 'public');
+        }
+
+        Setting::create($data);
+
+        ActivityLog::log('CREATE_SETTING', "Menginisialisasi pengaturan sistem website");
 
         return redirect()->route('admin.settings.index')->with([
-            'message' => 'berhasil di buat',
+            'message' => 'Pengaturan berhasil dibuat',
             'alert-type' => 'success'
         ]);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Setting $setting)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Setting $setting)
     {
         return view('admin.settings.edit', compact('setting'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(SettingRequest $request, Setting $setting)
+    public function update(Request $request, Setting $setting)
     {   
-        $setting->update($request->validated());
+        $request->validate([
+            'nama_rental' => 'required|string|max:255',
+            'alamat' => 'required|string|max:255',
+            'phone' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'logo' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'footer_description' => 'required|string',
+            'tentang_perusahaan' => 'required|string',
+            'sejarah_perusahaan' => 'required|string',
+            'facebook' => 'nullable|string|max:255',
+            'twitter' => 'nullable|string|max:255',
+            'instagram' => 'nullable|string|max:255',
+            'linkedin' => 'nullable|string|max:255',
+        ]);
+
+        $data = $request->except('logo');
+
+        if ($request->hasFile('logo')) {
+            if ($setting->logo) {
+                Storage::disk('public')->delete($setting->logo);
+            }
+            $data['logo'] = $request->file('logo')->store('assets/logo', 'public');
+        }
+
+        $setting->update($data);
+
+        ActivityLog::log('UPDATE_SETTING', "Memperbarui pengaturan sistem website");
 
         return redirect()->route('admin.settings.index')->with([
-            'message' => 'berhasil di edit',
-            'alert-type' => 'info'
+            'message' => 'Pengaturan berhasil diperbarui',
+            'alert-type' => 'success'
         ]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Setting $setting)
     {
+        if ($setting->logo) {
+            Storage::disk('public')->delete($setting->logo);
+        }
+
+        ActivityLog::log('DELETE_SETTING', "Menghapus pengaturan sistem website");
+
         $setting->delete();
 
         return redirect()->back()->with([
-            'message' => 'berhasil di hapus',
+            'message' => 'Pengaturan berhasil dihapus',
             'alert-type' => 'danger'
         ]);
     }

@@ -1,103 +1,110 @@
 @extends('layouts.app')
 
 @section('content')
+<div class="container-fluid pt-4">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800 font-weight-bold"><i class="fas fa-car text-primary"></i> Semua Kendaraan</h1>
+        <a href="{{ route('admin.cars.create') }}" class="btn btn-primary btn-sm shadow-sm">
+            <i class="fas fa-plus fa-sm text-white-50"></i> Tambah Kendaraan
+        </a>
+    </div>
 
-    <!-- Main content -->
-    <section class="content pt-4">
-      <div class="container-fluid">
-        <div class="row">
-          <div class="col-12">
-
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title">Data Mobil</h3>
-                <a href="{{ route('admin.cars.create')}}" class="btn btn-success shadow-sm float-right"> <i class="fa fa-plus"></i> Tambah </a>
-              </div>
-              <!-- /.card-header -->
-              <div class="card-body">
-                <div class="table-responsive">
-                    <table id="data-table" class="table table-bordered table-striped">
-                    <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Nama</th>
-                        <th>Gambar Mobil</th>
-                        <th>Type Mobil</th>
-                        <th>Harga Sewa</th>
-                        <th>Jumlah Penumpang</th>
-                        <th>Jumlah Pintu</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3">
+            <form action="{{ route('admin.cars.index') }}" method="GET" class="row">
+                <div class="col-md-3 mb-2">
+                    <input type="text" name="search" class="form-control" placeholder="Cari nama atau plat..." value="{{ request('search') }}">
+                </div>
+                <div class="col-md-3 mb-2">
+                    <select name="type_id" class="form-control">
+                        <option value="">-- Semua Kategori --</option>
+                        @foreach($types as $type)
+                            <option value="{{ $type->id }}" {{ request('type_id') == $type->id ? 'selected' : '' }}>{{ $type->nama }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <select name="status" class="form-control">
+                        <option value="">-- Semua Status --</option>
+                        <option value="tersedia" {{ request('status') == 'tersedia' ? 'selected' : '' }}>Tersedia</option>
+                        <option value="disewa" {{ request('status') == 'disewa' ? 'selected' : '' }}>Disewa</option>
+                        <option value="booking" {{ request('status') == 'booking' ? 'selected' : '' }}>Booking</option>
+                        <option value="servis" {{ request('status') == 'servis' ? 'selected' : '' }}>Servis</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <button type="submit" class="btn btn-primary btn-block">Filter</button>
+                </div>
+            </form>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-items-center mb-0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>Gambar</th>
+                            <th>Nama Kendaraan</th>
+                            <th>Plat Nomor</th>
+                            <th>Kategori</th>
+                            <th>Harga Sewa / Hari</th>
+                            <th>Status</th>
+                            <th class="text-center">Aksi</th>
+                        </tr>
                     </thead>
                     <tbody>
                         @forelse($cars as $car)
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $car->nama_mobil }}</td>
-                                <td>
-                                  <a target="_blank" href="{{ Storage::url($car->image) }}">
-                                      <img width="80" src="{{ Storage::url($car->image) }}" alt="">
-                                  </a>
-                                </td>
-                                <td>
-                                    <span class="badge badge-info">
-                                        {{ $car->type->nama }}
-                                    </span>
-                                </td>
-                                <td>Rp{{ number_format($car->price, 0,",",".") }}</td>
-                                <td>{{ $car->penumpang }}</td>
-                                <td>{{ $car->pintu }}</td>
-                                <td>{{ $car->statusLabel() }}</td>
-                                <td>
-                                <div class="btn-group btn-group-sm">
-                                    <a href="{{ route('admin.cars.edit', $car) }}" class="btn btn-sm btn-primary">
-                                        <i class="fa fa-edit"></i>
+                        <tr>
+                            <td>
+                                <img src="{{ asset('storage/' . $car->image) }}" class="rounded shadow-sm" style="width: 80px; height: 50px; object-fit: cover;">
+                            </td>
+                            <td>
+                                <a href="{{ route('admin.cars.show', $car->id) }}" class="font-weight-bold">{{ $car->nama_mobil }}</a>
+                                <br><span class="text-muted text-xs">{{ $car->merk }} ({{ $car->tahun }})</span>
+                            </td>
+                            <td><span class="badge badge-dark p-2">{{ $car->plat_nomor }}</span></td>
+                            <td>{{ $car->type->nama ?? 'N/A' }}</td>
+                            <td><strong>Rp {{ number_format($car->price, 2) }}</strong></td>
+                            <td>
+                                @if($car->status == 'tersedia')
+                                    <span class="badge badge-success">Tersedia</span>
+                                @elseif($car->status == 'disewa')
+                                    <span class="badge badge-danger">Disewa</span>
+                                @elseif($car->status == 'booking')
+                                    <span class="badge badge-info">Booking</span>
+                                @else
+                                    <span class="badge badge-warning">Servis</span>
+                                @endif
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group" role="group">
+                                    <a href="{{ route('admin.cars.show', $car->id) }}" class="btn btn-warning btn-sm" title="Detail">
+                                        <i class="fas fa-eye"></i>
                                     </a>
-                                    <form onclick="return confirm('are you sure !')" action="{{ route('admin.cars.destroy', $car) }}"
-                                        method="POST">
+                                    <a href="{{ route('admin.cars.edit', $car->id) }}" class="btn btn-info btn-sm" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form action="{{ route('admin.cars.destroy', $car->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus kendaraan ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button class="btn btn-sm btn-danger" type="submit"><i class="fa fa-trash"></i></button>
+                                        <button type="submit" class="btn btn-danger btn-sm" title="Hapus">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
                                     </form>
                                 </div>
-                                </td>
-                            </tr>
+                            </td>
+                        </tr>
                         @empty
-                            <tr>
-                                <td colspan="9" class="text-center">Data Kosong !</td>
-                            </tr>
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">Belum ada armada mobil terdaftar.</td>
+                        </tr>
                         @endforelse
-                    </table>
-                </div>
-              </div>
-              <!-- /.card-body -->
+                    </tbody>
+                </table>
             </div>
-            <!-- /.card -->
-          </div>
-          <!-- /.col -->
+            <div class="card-footer bg-white">
+                {{ $cars->links() }}
+            </div>
         </div>
-        <!-- /.row -->
-      </div>
-      <!-- /.container-fluid -->
-    </section>
-    <!-- /.content -->
+    </div>
+</div>
 @endsection
-
-@push('style-alt')
-  <!-- DataTables -->
-  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.3/css/jquery.dataTables.min.css">
-@endpush
-
-@push('script-alt') 
-    <script
-        src="https://code.jquery.com/jquery-3.6.3.min.js"
-        integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU="
-        crossorigin="anonymous"
-    >
-    </script>
-    <script src="https://cdn.datatables.net/1.13.3/js/jquery.dataTables.min.js"></script>
-    <script>
-    $("#data-table").DataTable();
-    </script>
-@endpush

@@ -12,14 +12,31 @@ class CarController extends Controller
 {
     public function index(Request $request)
     {
-        $cars = Car::where('status',1);
+        $cars = Car::whereIn('status', ['tersedia', '1']);
         
-        if($request->category_id && $request->penumpang){
-            $cars = $cars->Where('type_id',$request->category_id)->Where('penumpang','>=',$request->penumpang);
+        if ($request->filled('category_id')) {
+            $cars->where('type_id', $request->category_id);
+        }
+        
+        if ($request->filled('type_id')) {
+            $cars->where('type_id', $request->type_id);
+        }
+
+        if ($request->filled('penumpang')) {
+            $cars->where('penumpang', '>=', $request->penumpang);
+        }
+
+        if ($request->filled('transmisi')) {
+            $cars->where('transmisi', $request->transmisi);
+        }
+
+        if ($request->filled('search')) {
+            $cars->where('nama_mobil', 'like', '%' . $request->search . '%');
         }
         
         $cars = $cars->get();
-        return view('frontend.car.index', compact('cars'));
+        $types = \App\Models\Type::all();
+        return view('frontend.car.index', compact('cars', 'types'));
     }
 
     public function show(Car $car)

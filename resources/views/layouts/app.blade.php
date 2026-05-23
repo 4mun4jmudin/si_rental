@@ -5,45 +5,292 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ config('app.name', 'Laravel') }}</title>
 
-    <!-- Google Font: Source Sans Pro -->
-    <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="{{ asset('css/fontawesome.min.css') }}">
     <!-- Theme style -->
     <link rel="stylesheet" href="{{ asset('css/adminlte.min.css') }}">
+    
+    <!-- ApexCharts -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <style>
+        /* CSS Variables for Light/Dark Mode */
+        :root {
+            --bg-body: #f4f6f9;
+            --bg-card: #ffffff;
+            --bg-sidebar: #ffffff;
+            --text-main: #2b2b2b;
+            --text-muted: #8e8e8e;
+            --border-color: #eaeaea;
+            --hover-bg: #f8f9fa;
+            --primary-color: #0061f2;
+            --success-color: #00ac69;
+            --warning-color: #f4a100;
+            --danger-color: #e81500;
+            --sidebar-text: #69707a;
+            --sidebar-active-bg: #e0e5ec;
+            --sidebar-active-text: #0061f2;
+            --card-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0b1120;
+            --bg-card: #111827;
+            --bg-sidebar: #111827;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #1f2937;
+            --hover-bg: #1f2937;
+            --primary-color: #3b82f6;
+            --sidebar-text: #9ca3af;
+            --sidebar-active-bg: #1f2937;
+            --sidebar-active-text: #eab308;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif !important;
+            background-color: var(--bg-body) !important;
+            color: var(--text-main) !important;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Overrides for AdminLTE to support custom theme */
+        .wrapper, .content-wrapper, .main-header {
+            background-color: transparent !important;
+        }
+        
+        .main-header {
+            background-color: var(--bg-card) !important;
+            border-bottom: 1px solid var(--border-color) !important;
+            box-shadow: none !important;
+            padding: 0 1rem;
+        }
+
+        .main-sidebar {
+            background-color: var(--bg-sidebar) !important;
+            border-right: 1px solid var(--border-color);
+            box-shadow: none !important;
+        }
+
+        .brand-link {
+            border-bottom: 1px solid var(--border-color) !important;
+            color: var(--text-main) !important;
+            font-weight: 800 !important;
+            font-size: 1.25rem;
+            padding: 1.2rem 1rem !important;
+        }
+
+        .nav-sidebar .nav-item .nav-link {
+            color: var(--sidebar-text) !important;
+            border-radius: 8px;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .nav-sidebar .nav-item .nav-link:hover,
+        .nav-sidebar .nav-item .nav-link.active {
+            background-color: var(--sidebar-active-bg) !important;
+            color: var(--sidebar-active-text) !important;
+        }
+
+        .nav-sidebar .nav-header {
+            color: var(--text-muted) !important;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 1rem 1rem 0.5rem 1rem !important;
+        }
+
+        /* Top Navbar Styling */
+        .top-search-bar {
+            background-color: var(--bg-body);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.4rem 1rem;
+            display: flex;
+            align-items: center;
+            width: 300px;
+            color: var(--text-main);
+        }
+        .top-search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            margin-left: 8px;
+            color: var(--text-main);
+            font-size: 0.875rem;
+        }
+
+        .badge-reminder {
+            background-color: rgba(244, 161, 0, 0.1);
+            color: var(--warning-color);
+            border: 1px solid rgba(244, 161, 0, 0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Generic Card Styling */
+        .custom-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Fix texts */
+        h1, h2, h3, h4, h5, h6, p, span, a, div {
+            color: inherit;
+        }
+
+        .text-muted-custom {
+            color: var(--text-muted) !important;
+        }
+        
+        .border-bottom-custom {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Custom scrollbar for Sidebar */
+        .main-sidebar .sidebar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .main-sidebar .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .main-sidebar .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.12);
+            border-radius: 10px;
+        }
+        [data-theme="dark"] .main-sidebar .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.12);
+        }
+        .main-sidebar .sidebar::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.24);
+        }
+        [data-theme="dark"] .main-sidebar .sidebar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        /* Sidebar Scrolling Separation */
+        .sidebar {
+            height: calc(100vh - 75px) !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+        }
+
+        /* Footer styling overrides */
+        .main-footer {
+            background-color: var(--bg-card) !important;
+            border-top: 1px solid var(--border-color) !important;
+            color: var(--text-muted) !important;
+            padding: 1.25rem 1.5rem !important;
+            font-size: 0.85rem;
+        }
+        .main-footer a {
+            color: var(--primary-color) !important;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .main-footer a:hover {
+            text-decoration: underline;
+            color: var(--sidebar-active-text) !important;
+        }
+
+    </style>
+
+    <!-- Dark Mode Init Script -->
+    <script>
+        // Check local storage for theme
+        const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            // Default to dark mode if system prefers it
+            // document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
     @stack('style-alt')
 </head>
-<body class="hold-transition sidebar-mini">
+<body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
 
     <!-- Navbar -->
-    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <nav class="main-header navbar navbar-expand">
         <!-- Left navbar links -->
-        <ul class="navbar-nav">
+        <ul class="navbar-nav align-items-center">
             <li class="nav-item">
-                <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+                <a class="nav-link" data-widget="pushmenu" href="#" role="button" style="color: var(--text-main)"><i class="fas fa-bars"></i></a>
+            </li>
+            <li class="nav-item d-none d-sm-inline-block ml-3">
+                <div class="top-search-bar">
+                    <i class="fas fa-search text-muted-custom"></i>
+                    <input type="text" placeholder="Cari kendaraan, pelanggan, transaksi...">
+                </div>
             </li>
         </ul>
 
         <!-- Right navbar links -->
-        <ul class="navbar-nav ml-auto">
-            <li class="nav-item dropdown">
-                <a class="nav-link" data-toggle="dropdown" href="#" aria-expanded="false">
-                    {{ auth()->user()->name }}
+        <ul class="navbar-nav ml-auto align-items-center">
+            <!-- Dark Mode Toggle -->
+            <li class="nav-item mr-3">
+                <a class="nav-link" href="#" id="darkModeToggle" style="color: var(--text-main); font-size: 1.2rem;">
+                    <i class="fas fa-moon" id="darkModeIcon"></i>
                 </a>
-                <div class="dropdown-menu dropdown-menu-right" style="left: inherit; right: 0px;">
-                    <a href="{{ route('admin.profile.show') }}" class="dropdown-item">
-                        <i class="mr-2 fas fa-file"></i>
-                        {{ __('My profile') }}
+            </li>
+
+            <!-- Notification Dropdown -->
+            <li class="nav-item mr-3">
+                <a class="nav-link position-relative" href="#" style="color: var(--text-main); font-size: 1.2rem;">
+                    <i class="far fa-bell"></i>
+                    <span class="badge badge-danger navbar-badge" style="right: 2px; top: 6px;">8</span>
+                </a>
+            </li>
+
+            <!-- Tax Reminder -->
+            <li class="nav-item mr-4 d-none d-md-block">
+                <div class="badge-reminder">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <div style="line-height: 1;">Pajak 5 kendaraan</div>
+                        <div style="font-size: 0.65rem; color: var(--text-muted); font-weight: 500;">akan habis dalam 7 hari</div>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Profile Dropdown -->
+            <li class="nav-item dropdown">
+                <a class="nav-link d-flex align-items-center" data-toggle="dropdown" href="#" aria-expanded="false" style="color: var(--text-main);">
+                    <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=0D8ABC&color=fff" class="img-circle mr-2" alt="User Image" style="width: 32px; height: 32px;">
+                    <div class="d-none d-md-block text-left" style="line-height: 1.2;">
+                        <span class="d-block font-weight-bold text-sm">{{ auth()->user()->name }}</span>
+                        <span class="d-block" style="font-size: 0.7rem; color: var(--text-muted);">Super Admin</span>
+                    </div>
+                    <i class="fas fa-chevron-down ml-2" style="font-size: 0.7rem;"></i>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right" style="background-color: var(--bg-card); border-color: var(--border-color);">
+                    <a href="{{ route('admin.profile.show') }}" class="dropdown-item" style="color: var(--text-main);">
+                        <i class="mr-2 fas fa-user"></i> {{ __('Profil Saya') }}
                     </a>
-                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-divider" style="border-top-color: var(--border-color);"></div>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <a href="{{ route('logout') }}" class="dropdown-item"
+                        <a href="{{ route('logout') }}" class="dropdown-item" style="color: var(--danger-color);"
                            onclick="event.preventDefault(); this.closest('form').submit();">
-                            <i class="mr-2 fas fa-sign-out-alt"></i>
-                            {{ __('Log Out') }}
+                            <i class="mr-2 fas fa-sign-out-alt"></i> {{ __('Log Out') }}
                         </a>
                     </form>
                 </div>
@@ -55,11 +302,20 @@
     <!-- Main Sidebar Container -->
     <aside class="main-sidebar sidebar-dark-primary elevation-4">
         <!-- Brand Logo -->
+        @php
+            $globalSetting = \App\Models\Setting::first();
+        @endphp
         <a href="/" class="brand-link">
-            <img src="{{ asset('images/AdminLTELogo.png') }}" alt="AdminLTE Logo"
-                 class="brand-image img-circle elevation-3"
-                 style="opacity: .8">
-            <span class="brand-text font-weight-light">Rental KU</span>
+            @if($globalSetting && $globalSetting->logo)
+                <img src="{{ asset('storage/' . $globalSetting->logo) }}" alt="Logo"
+                     class="brand-image img-circle elevation-3"
+                     style="opacity: .8; background: white; padding: 2px;">
+            @else
+                <img src="{{ asset('images/AdminLTELogo.png') }}" alt="Logo"
+                     class="brand-image img-circle elevation-3"
+                     style="opacity: .8">
+            @endif
+            <span class="brand-text font-weight-light">{{ $globalSetting->nama_rental ?? 'Rental KU' }}</span>
         </a>
 
         @include('layouts.navigation')
@@ -111,12 +367,20 @@
 
     <!-- Main Footer -->
     <footer class="main-footer">
-        <!-- To the right -->
-        <!-- <div class="float-right d-none d-sm-inline">
-            Anything you want
-        </div> -->
-        <!-- Default to the left -->
-        <strong>Copyright &copy; 2014-2021 <a href="https://ketrampilanku-polio.netlify.app/">amunajmudin.io</a>.</strong> All rights reserved.
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div class="mb-2 mb-md-0 text-center text-md-left">
+                <strong>Copyright &copy; 2026 <a href="/">{{ $globalSetting->nama_rental ?? 'Rental KU' }}</a>.</strong> All rights reserved.
+            </div>
+            <div class="d-flex gap-3 align-items-center justify-content-center flex-wrap" style="gap: 15px;">
+                <a href="#">Pusat Bantuan</a>
+                <span style="color: var(--border-color);">|</span>
+                <a href="#">Syarat & Ketentuan</a>
+                <span style="color: var(--border-color);">|</span>
+                <a href="#">Kebijakan Privasi</a>
+                <span style="color: var(--border-color); margin-left: 5px; margin-right: 5px;">&bull;</span>
+                <span class="badge badge-light" style="background-color: var(--hover-bg); color: var(--text-muted); border: 1px solid var(--border-color); font-weight: 600;">v1.2.0</span>
+            </div>
+        </div>
     </footer>
 </div>
 <!-- ./wrapper -->
@@ -128,5 +392,37 @@
 <script src="{{ asset('js/adminlte.min.js') }}" defer></script>
 
 @stack('script-alt')
+
+<!-- Dark Mode Toggle Logic -->
+<script>
+    const toggleBtn = document.getElementById('darkModeToggle');
+    const toggleIcon = document.getElementById('darkModeIcon');
+    const currentThemeSetting = localStorage.getItem('theme');
+
+    // Init Icon
+    if (currentThemeSetting === 'dark') {
+        toggleIcon.classList.remove('fa-moon');
+        toggleIcon.classList.add('fa-sun');
+    }
+
+    toggleBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        let theme = document.documentElement.getAttribute('data-theme');
+        if (theme === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'light');
+            toggleIcon.classList.remove('fa-sun');
+            toggleIcon.classList.add('fa-moon');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+            toggleIcon.classList.remove('fa-moon');
+            toggleIcon.classList.add('fa-sun');
+        }
+        
+        // Dispatch custom event so charts can re-render if needed
+        window.dispatchEvent(new Event('themeChanged'));
+    });
+</script>
 </body>
 </html>

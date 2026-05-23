@@ -11,13 +11,8 @@ class Type extends Model
 
     protected $guarded = ['id'];
 
-    public function blogs()
-    {
-        return $this->hasMany(Blog::class);
-    }
-
     public function cars()
     {
-        return $this->hasMany(Car::class);
+        return $this->hasMany(Car::class, 'type_id');
     }
 }
