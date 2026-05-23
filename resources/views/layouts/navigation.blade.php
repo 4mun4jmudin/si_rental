@@ -33,7 +33,7 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="{{ route('admin.car_documents.index') }}" class="nav-link {{ request()->routeIs('admin.car_documents.*') ? 'active' : '' }}">
                     <i class="nav-icon fas fa-file-alt"></i>
                     <p>Dokumen Kendaraan</p>
                 </a>

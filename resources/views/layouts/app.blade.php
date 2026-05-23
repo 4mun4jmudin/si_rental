@@ -210,6 +210,250 @@
             color: var(--sidebar-active-text) !important;
         }
 
+        /* ==========================================================================
+           GLOBAL PREMIUM THEME OVERRIDES (Pillar 1)
+           ========================================================================== */
+
+        /* 1. Card Redesign */
+        .card {
+            background-color: var(--bg-card) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px !important;
+            box-shadow: var(--card-shadow) !important;
+            margin-bottom: 1.5rem !important;
+            color: var(--text-main) !important;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-header {
+            background-color: transparent !important;
+            border-bottom: 1px solid var(--border-color) !important;
+            color: var(--text-main) !important;
+            font-weight: 700 !important;
+            padding: 1.25rem 1.5rem !important;
+        }
+        .card-body {
+            padding: 1.5rem !important;
+        }
+        .card-footer {
+            background-color: transparent !important;
+            border-top: 1px solid var(--border-color) !important;
+            color: var(--text-main) !important;
+            padding: 1.25rem 1.5rem !important;
+        }
+
+        /* 2. Table SaaS Redesign */
+        .table {
+            color: var(--text-main) !important;
+            background-color: transparent !important;
+            width: 100% !important;
+            margin-bottom: 0 !important;
+        }
+        .table th, .table td {
+            border-top: 1px solid var(--border-color) !important;
+            padding: 1.1rem 1.25rem !important;
+            vertical-align: middle !important;
+            color: var(--text-main) !important;
+        }
+        .table thead th {
+            background-color: var(--hover-bg) !important;
+            border-bottom: 2px solid var(--border-color) !important;
+            color: var(--text-muted) !important;
+            font-size: 0.72rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.75px !important;
+            text-transform: uppercase !important;
+            padding: 1rem 1.25rem !important;
+        }
+        .table-hover tbody tr:hover {
+            background-color: var(--hover-bg) !important;
+        }
+        .table-responsive {
+            border: 0 !important;
+            border-radius: 0 0 16px 16px !important;
+            overflow: hidden;
+        }
+
+        /* 3. Forms & Inputs Redesign */
+        .form-control, .custom-select, select.form-control {
+            background-color: var(--bg-body) !important;
+            border: 1px solid var(--border-color) !important;
+            color: var(--text-main) !important;
+            border-radius: 10px !important;
+            padding: 0.55rem 1rem !important;
+            height: auto !important;
+            font-size: 0.9rem !important;
+            box-shadow: none !important;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+        }
+        .form-control:focus, .custom-select:focus {
+            border-color: var(--primary-color) !important;
+            box-shadow: 0 0 0 4px rgba(0, 97, 242, 0.15) !important;
+            background-color: var(--bg-card) !important;
+        }
+        .form-control::placeholder {
+            color: var(--text-muted) !important;
+            opacity: 0.7;
+        }
+        label {
+            color: var(--text-main) !important;
+            font-weight: 600 !important;
+            font-size: 0.85rem !important;
+            margin-bottom: 0.5rem !important;
+        }
+        .form-group {
+            margin-bottom: 1.25rem !important;
+        }
+
+        /* 4. Button SaaS Upgrade */
+        .btn {
+            border-radius: 10px !important;
+            font-weight: 600 !important;
+            padding: 0.55rem 1.25rem !important;
+            font-size: 0.875rem !important;
+            transition: all 0.2s ease !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 6px !important;
+            border: 1px solid transparent !important;
+        }
+        .btn-sm {
+            padding: 0.35rem 0.85rem !important;
+            font-size: 0.785rem !important;
+            border-radius: 8px !important;
+        }
+        .btn i {
+            font-size: 0.9em !important;
+        }
+        .btn-primary {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+            color: #ffffff !important;
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: #004dc6 !important;
+            border-color: #004dc6 !important;
+            box-shadow: 0 4px 12px rgba(0, 97, 242, 0.25) !important;
+        }
+        .btn-success {
+            background-color: var(--success-color) !important;
+            border-color: var(--success-color) !important;
+            color: #ffffff !important;
+        }
+        .btn-success:hover, .btn-success:focus {
+            background-color: #008752 !important;
+            border-color: #008752 !important;
+            box-shadow: 0 4px 12px rgba(0, 172, 105, 0.25) !important;
+        }
+        .btn-warning {
+            background-color: var(--warning-color) !important;
+            border-color: var(--warning-color) !important;
+            color: #ffffff !important;
+        }
+        .btn-warning:hover, .btn-warning:focus {
+            background-color: #d18a00 !important;
+            border-color: #d18a00 !important;
+            box-shadow: 0 4px 12px rgba(244, 161, 0, 0.25) !important;
+        }
+        .btn-danger {
+            background-color: var(--danger-color) !important;
+            border-color: var(--danger-color) !important;
+            color: #ffffff !important;
+        }
+        .btn-danger:hover, .btn-danger:focus {
+            background-color: #be1100 !important;
+            border-color: #be1100 !important;
+            box-shadow: 0 4px 12px rgba(232, 21, 0, 0.25) !important;
+        }
+        .btn-info {
+            background-color: #0dcaf0 !important;
+            border-color: #0dcaf0 !important;
+            color: #ffffff !important;
+        }
+        .btn-info:hover, .btn-info:focus {
+            background-color: #0baccc !important;
+            border-color: #0baccc !important;
+            box-shadow: 0 4px 12px rgba(13, 202, 240, 0.25) !important;
+        }
+        .btn-light {
+            background-color: var(--hover-bg) !important;
+            border-color: var(--border-color) !important;
+            color: var(--text-main) !important;
+        }
+        .btn-light:hover {
+            background-color: var(--border-color) !important;
+        }
+
+        /* 5. Modern Pastel Status Chips */
+        .badge {
+            padding: 0.45em 0.85em !important;
+            font-size: 0.72rem !important;
+            font-weight: 600 !important;
+            border-radius: 8px !important;
+            letter-spacing: 0.2px !important;
+        }
+        .badge-success {
+            background-color: rgba(0, 172, 105, 0.12) !important;
+            color: var(--success-color) !important;
+        }
+        .badge-danger {
+            background-color: rgba(232, 21, 0, 0.12) !important;
+            color: var(--danger-color) !important;
+        }
+        .badge-warning {
+            background-color: rgba(244, 161, 0, 0.12) !important;
+            color: var(--warning-color) !important;
+        }
+        .badge-info {
+            background-color: rgba(13, 202, 240, 0.12) !important;
+            color: #0dcaf0 !important;
+        }
+        .badge-dark {
+            background-color: rgba(111, 66, 193, 0.12) !important;
+            color: #6f42c1 !important;
+        }
+        .badge-primary {
+            background-color: rgba(0, 97, 242, 0.12) !important;
+            color: var(--primary-color) !important;
+        }
+        .badge-secondary {
+            background-color: var(--hover-bg) !important;
+            color: var(--text-muted) !important;
+            border: 1px solid var(--border-color) !important;
+        }
+
+        /* 6. Modal SaaS Upgrade */
+        .modal-content {
+            background-color: var(--bg-card) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 20px !important;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3) !important;
+            color: var(--text-main) !important;
+            overflow: hidden;
+        }
+        .modal-header {
+            border-bottom: 1px solid var(--border-color) !important;
+            padding: 1.25rem 1.5rem !important;
+        }
+        .modal-footer {
+            border-top: 1px solid var(--border-color) !important;
+            padding: 1.25rem 1.5rem !important;
+        }
+
+        /* Responsive adjustments for Mobile Menu Drawer */
+        @media (max-width: 768px) {
+            .main-sidebar {
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.2) !important;
+            }
+            .table th, .table td {
+                padding: 0.85rem 1rem !important;
+            }
+            .card {
+                border-radius: 12px !important;
+            }
+        }
+
     </style>
 
     <!-- Dark Mode Init Script -->

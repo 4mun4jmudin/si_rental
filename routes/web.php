@@ -34,6 +34,7 @@ Route::group(['middleware' => ['auth','is_admin'],'prefix' => 'admin','as' => 'a
     Route::get('profile', [\App\Http\Controllers\ProfileController::class, 'show'])->name('profile.show');
     Route::put('profile', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
     Route::resource('cars', \App\Http\Controllers\Admin\CarController::class);
+    Route::resource('car_documents', \App\Http\Controllers\Admin\CarDocumentController::class);
     Route::resource('types', \App\Http\Controllers\Admin\TypeController::class);
     Route::resource('testimonials', \App\Http\Controllers\Admin\TestimonialController::class);
     Route::resource('teams', \App\Http\Controllers\Admin\TeamController::class);

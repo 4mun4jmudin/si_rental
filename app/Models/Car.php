@@ -38,6 +38,11 @@ class Car extends Model
         return $this->hasMany(Service::class);
     }
 
+    public function documents()
+    {
+        return $this->hasMany(CarDocument::class);
+    }
+
     /**
      * Get cover image of the car, fallback to main image or default image
      */
